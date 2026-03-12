@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 280 60% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 280 60% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 280 60% 20%;
+
+    --primary: 282 50% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 282 60% 65%;
+
+    --secondary: 350 100% 92%;
+    --secondary-foreground: 280 60% 20%;
+
+    --muted: 350 100% 95%;
+    --muted-foreground: 280 40% 35%;
+
+    --accent: 174 50% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 30% 85%;
+    --input: 280 30% 85%;
+    --ring: 282 50% 55%;
+
+    --radius: 0.75rem;
+
+    --panel-bg: 282 50% 55%;
+    --panel-fg: 280 80% 15%;
+    --panel-foreground: 280 80% 15%;
+    --panel-accent: 174 50% 55%;
+
+    --glass: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.2;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 225 25% 6%;
+    --foreground: 220 15% 92%;
+
+    --card: 225 25% 9%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 225 25% 9%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 225 85% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 225 90% 72%;
+
+    --secondary: 225 20% 15%;
+    --secondary-foreground: 220 15% 92%;
+
+    --muted: 225 20% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 225 85% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 20% 18%;
+    --input: 225 20% 18%;
+    --ring: 225 85% 62%;
+
+    --panel-bg: 225 40% 12%;
+    --panel-fg: 220 15% 92%;
+    --panel-foreground: 220 15% 92%;
+    --panel-accent: 225 85% 62%;
+
+    --glass: 225 25% 9% / 0.7;
+    --glass-border: 225 25% 30% / 0.3;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  
+  body:not(.dark) {
+    background: linear-gradient(135deg, #FEF9E7, #F8D7DA, #D1F2EB, #AED6F1);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .glass-surface {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+  .panel-gradient {
+    background: linear-gradient(
+      135deg,
+      #F8D7DA,
+      #F1A7B9,
+      #9B59B6,
+      #D1D1F7,
+      #48C9B0,
+      #D1F2EB,
+      #AED6F1,
+      #FEF9E7,
+      #F7DC6F
+    );
+    position: relative;
+  }
+  
+  .dark .panel-gradient {
+    background: linear-gradient(135deg, hsl(var(--panel-bg)), hsl(var(--primary)));
+  }
+  
+  .panel-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+  }
+  
+  .dark .panel-gradient::before {
+    background: linear-gradient(45deg, transparent 30%, hsl(var(--panel-accent) / 0.1) 50%, transparent 70%);
+  }
+  .input-glow:focus-within {
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15), 0 10px 30px hsl(var(--primary) / 0.2);
+  }
+  
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) translateY(-100%);
+    }
+    100% {
+      transform: translateX(100%) translateY(100%);
+    }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
